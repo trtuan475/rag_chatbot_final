@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>PRO·DUCT — Quản lý Shop Thông minh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+      /* === GIỮ NGUYÊN TOÀN BỘ CSS NHƯ BẠN ĐÃ CUNG CẤP === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: radial-gradient(circle at 20% 30%, #0b0b0f, #030304);
+        color: #f0f0f0;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      ::-webkit-scrollbar { width: 5px; height: 5px; }
+      ::-webkit-scrollbar-track { background: #1e1e24; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #007aff; }
+
+      .app {
+        display: flex;
+        height: 100vh;
+        backdrop-filter: blur(2px);
+      }
+
+      /* BUTTON SYSTEM */
+      .icon-btn,
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 20px;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .icon-btn:hover,
+      button:hover {
+        transform: translateY(-2px);
+      }
+
+      .icon-btn:active,
+      button:active {
+        transform: scale(0.97);
+      }
+
+      /* SIDEBAR */
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.06);
+        backdrop-filter: blur(8px);
+        color: white;
+        box-shadow:
+          0 4px 12px rgba(0,0,0,0.3),
+          inset 0 1px 1px rgba(255,255,255,0.1);
+      }
+      .icon-btn:hover {
+        background: rgba(0,122,255,0.25);
+        color: #fff;
+        box-shadow:
+          0 8px 24px rgba(0,122,255,0.35);
+      }
+      .sidebar {
+        width: 280px;
+        background: rgba(18, 18, 24, 0.85);
+        backdrop-filter: blur(12px);
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+        padding: 28px 20px;
+        transition: all 0.2s;
+        z-index: 10;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 48px;
+        padding-left: 8px;
+      }
+      .logo-icon {
+        background: linear-gradient(135deg, #007aff, #5e5ce6);
+        width: 38px;
+        height: 38px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        box-shadow: 0 8px 16px -6px rgba(0, 122, 255, 0.3);
+      }
+      .logo-text {
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: -0.3px;
+        background: linear-gradient(120deg, #fff, #a0c4ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding: 0 8px;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #8e8e98;
+      }
+
+      .shop-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .shop-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 12px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.02);
+        transition: all 0.2s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .shop-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+      .shop-item.active {
+        background: linear-gradient(95deg, rgba(0, 122, 255, 0.12), rgba(94, 92, 230, 0.08));
+        border-left: 3px solid #007aff;
+        padding-left: 10px;
+      }
+      .shop-name {
+        font-weight: 500;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .product-count {
+        font-size: 0.75rem;
+        background: rgba(0, 122, 255, 0.2);
+        color: #c0e0ff;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .primary-tool-btn {
+        width: 100%;
+        background: rgba(0, 122, 255, 0.08);
+        border: 1px solid rgba(0, 122, 255, 0.3);
+        padding: 14px 0;
+        border-radius: 24px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #c0e0ff;
+        cursor: pointer;
+        transition: 0.25s;
+        margin-top: 12px;
+      }
+      .primary-tool-btn:hover {
+        background: linear-gradient(
+          135deg,
+          #007aff,
+          #5e5ce6
+        );
+        transform: translateY(-3px);
+        box-shadow:
+          0 10px 25px rgba(0,122,255,0.35);
+      }
+
+      /* MAIN AREA */
+      .main-area {
+        flex: 1;
+        overflow-y: auto;
+        padding: 32px 36px;
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .shop-title {
+        font-size: 1.9rem;
+        font-weight: 700;
+        background: linear-gradient(120deg, #f0f0ff, #b0c4ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .stats {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .stat-card {
+        background: rgba(22, 22, 28, 0.8);
+        border-radius: 20px;
+        padding: 14px 22px;
+        min-width: 160px;
+        border: 1px solid rgba(255,255,255,0.06);
+      }
+      .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #30d158;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        color: #8e8e98;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .upload-docx-label {
+        background: rgba(48, 209, 88, 0.15);
+        color: #30d158;
+        border: 1px solid rgba(48, 209, 88, 0.3);
+        padding: 10px 18px;
+        border-radius: 20px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .upload-docx-label:hover {
+        background: rgba(48, 209, 88, 0.3);
+        transform: translateY(-1px);
+      }
+      .upload-docx-label {
+        border-radius: 999px;
+        padding: 12px 20px;
+        box-shadow:
+          0 4px 12px rgba(48,209,88,0.15);
+      }
+
+      .upload-docx-label:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 10px 25px rgba(48,209,88,0.3);
+      }
+      .toggle-chat-btn {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        padding: 10px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .toggle-chat-btn:hover {
+        background: rgba(0, 122, 255, 0.2);
+        color: #007aff;
+      }
+      .toggle-chat-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(
+          135deg,
+          rgba(0,122,255,0.25),
+          rgba(94,92,230,0.2)
+        );
+        box-shadow:
+          0 8px 20px rgba(0,122,255,0.2);
+      }
+      .search-box {
+        background: rgba(30, 30, 38, 0.7);
+        border-radius: 48px;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(4px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .search-box input {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 0.9rem;
+        width: 220px;
+        outline: none;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 18px;
+      }
+      .product-card {
+        background: rgba(22, 22, 28, 0.75);
+        backdrop-filter: blur(8px);
+        border-radius: 24px;
+        padding: 18px 22px;
+        display: flex;
+        gap: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.25s;
+      }
+      .product-card:hover {
+        background: rgba(30, 30, 38, 0.9);
+        border-color: rgba(0, 122, 255, 0.35);
+        transform: translateY(-4px);
+      }
+      .product-thumb {
+        width: 100px;
+        height: 100px;
+        border-radius: 18px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: rgba(255,255,255,0.04);
+      }
+      .product-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .product-name {
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 6px;
+      }
+      .product-desc {
+        font-size: 0.82rem;
+        color: #8e8e98;
+        line-height: 1.45;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-top: 8px;
+      }
+      .card-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      /* CHAT PANEL */
+      .chat-panel {
+        width: 420px;
+        background: rgba(18, 18, 24, 0.95);
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+        z-index: 10;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+      }
+      .chat-panel.hidden {
+        width: 0;
+        overflow: hidden;
+        padding: 0;
+        border: none;
+      }
+
+      .chat-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .chat-header-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #007aff, #30d158);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      .chat-body {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .msg {
+        max-width: 85%;
+        padding: 14px 18px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        border-radius: 20px;
+      }
+      .msg-bot {
+        background: rgba(255, 255, 255, 0.06);
+        color: #e0e0e0;
+        align-self: flex-start;
+      }
+      .msg-user {
+        background: linear-gradient(135deg, #007aff, #5e5ce6);
+        color: white;
+        align-self: flex-end;
+      }
+
+      .chat-input-area {
+        padding: 20px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        gap: 12px;
+      }
+      .chat-input-area input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px 20px;
+        border-radius: 30px;
+        color: white;
+        outline: none;
+      }
+      .edit-btn,
+      .delete-btn {
+        min-width: 80px;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-weight: 600;
+        transition: all 0.25s;
+      }
+
+      .edit-btn {
+        background: linear-gradient(
+          135deg,
+          #007aff,
+          #5e5ce6
+        );
+        color: white;
+      }
+
+      .delete-btn {
+        background: linear-gradient(
+          135deg,
+          #ff453a,
+          #ff3b30
+        );
+        color: white;
+      }
+
+      .edit-btn:hover,
+      .delete-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .edit-btn:hover {
+        box-shadow: 0 8px 20px rgba(0,122,255,0.35);
+      }
+
+      .delete-btn:hover {
+        box-shadow: 0 8px 20px rgba(255,59,48,0.35);
+      }
+      /* MODALS */
+      .modal-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s;
+      }
+      .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-container {
+        background: #1c1c24;
+        border-radius: 32px;
+        width: 90%;
+        max-width: 520px;
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .modal-container h3 { margin-bottom: 20px; font-size: 1.7rem; }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1f1f28;
+        padding: 14px 26px;
+        border-radius: 999px;
+        border-left: 5px solid #30d158;
+        z-index: 2000;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        opacity: 0;
+        transition: all 0.3s;
+      }
+      /* FORM INPUTS */
+
+      .modal-container input,
+      .modal-container textarea,
+      .modal-container select {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: #fff;
+        padding: 14px 18px;
+        border-radius: 18px;
+        outline: none;
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition: all 0.25s ease;
+        margin-bottom: 12px;
+      }
+
+      .modal-container textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .modal-container input::placeholder,
+      .modal-container textarea::placeholder {
+        color: #8e8e98;
+      }
+
+      .modal-container input:focus,
+      .modal-container textarea:focus,
+      .modal-container select:focus {
+        border-color: #007aff;
+        background: rgba(0,122,255,0.08);
+        box-shadow:
+          0 0 0 3px rgba(0,122,255,0.15),
+          0 8px 20px rgba(0,122,255,0.1);
+      }
+
+      /* Cải thiện độ tương phản cho select */
+      .modal-container select {
+        appearance: none;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 16px;
+        padding-right: 40px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .modal-container select option {
+        background: #1c1c24;
+        color: #fff;
+        padding: 8px;
+      }
+
+      /* Preview ảnh nhập */
+      .image-preview {
+        margin-top: -4px;
+        margin-bottom: 12px;
+        width: 100%;
+        max-height: 180px;
+        border-radius: 16px;
+        overflow: hidden;
+        display: none;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+      .image-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .image-preview.visible {
+        display: block;
+      }
+
+      @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo-area">
+          <div class="logo-icon"><i class="fas fa-cube"></i></div>
+          <div class="logo-text">PRO·DUCT</div>
+        </div>
+
+        <div class="nav-section">
+          <div class="section-header">
+            <span class="section-label"><i class="fas fa-store"></i> CỬA HÀNG</span>
+            <button class="icon-btn" id="openAddShopBtn" style="background: rgba(0,122,255,0.15); color:#007aff;">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+          <div class="shop-list" id="shopList"></div>
+        </div>
+
+        <div class="nav-section">
+          <div class="section-label" style="margin-bottom: 12px"><i class="fas fa-toolbox"></i> CÔNG CỤ</div>
+          <button id="addProductBtn" class="primary-tool-btn">
+            <i class="fas fa-plus-circle"></i> Thêm sản phẩm
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-area" id="mainArea">
+        <div id="emptyState" style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #666;">
+          <i class="fas fa-store" style="font-size: 80px; margin-bottom: 20px; opacity: 0.4;"></i>
+          <h2>Chưa chọn cửa hàng</h2>
+          <p>Hãy chọn hoặc tạo một cửa hàng để bắt đầu quản lý sản phẩm</p>
+        </div>
+
+        <div id="dashboardContent" style="display: none;">
+          <div class="dashboard-header">
+            <div>
+              <div class="shop-title" id="currentShopTitle">Cửa hàng</div>
+              <div style="color:#8e8e98; font-size:0.9rem;" id="shopSubtitle">Quản lý sản phẩm • <span id="totalProducts">0</span> sản phẩm</div>
+            </div>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm sản phẩm..." />
+                </div>
+                
+                <!-- Nút import JSONL mới -->
+                <button class="toggle-chat-btn" id="importJsonlBtn" style="background: rgba(0, 122, 255, 0.2); border-color: rgba(0, 122, 255, 0.3);">
+                    <i class="fas fa-file-import"></i>
+                    <span>Import JSONL</span>
+                </button>
+                
+                <label class="upload-docx-label" id="uploadLabel">
+                    <i class="fas fa-upload"></i>
+                    <span>Nhập DOCX</span>
+                    <input type="file" id="docxInput" accept=".docx" style="display:none;" />
+                </label>
+                
+                <button class="toggle-chat-btn" id="toggleChatBtn">
+                    <i class="fas fa-robot"></i>
+                    <span id="chatStatusText">Chatbot</span>
+                </button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-card">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Tổng sản phẩm</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statLowStock">0</div>
+              <div class="stat-label">Sắp hết hàng</div>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </main>
+
+      <!-- CHAT PANEL -->
+      <aside class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+          <div class="chat-header-icon"><i class="fas fa-robot"></i></div>
+          <div>
+            <h4 id="chatShopTitle">Hỗ trợ bán hàng</h4>
+            <p style="color:#30d158; font-size:0.85rem;"><i class="fas fa-circle"></i> Online</p>
+          </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <!-- Messages added by JS -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Hỏi về sản phẩm, giá, tồn kho..." />
+          <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Add Shop Modal -->
+    <div class="modal-overlay" id="shopModal">
+      <div class="modal-container">
+        <h3><i class="fas fa-store"></i> Thêm cửa hàng mới</h3>
+        <input type="text" id="shopNameInput" placeholder="Tên cửa hàng (ví dụ: Sneaker Hub)" />
+        <div style="margin-top:24px; text-align:right;">
+          <button class="icon-btn" id="cancelShopModal" style="background:#2c2c34; margin-right:10px;">Hủy</button>
+          <button class="icon-btn" id="confirmShopModal" style="background:#007aff; color:#789fdb; padding:0 24px;">Tạo cửa hàng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal-container">
+        <h3 id="productModalTitle"><i class="fas fa-box"></i> Thêm sản phẩm mới</h3>
+        
+        <input id="prodName" placeholder="Tên sản phẩm" />
+        <textarea id="prodContent" placeholder="Mô tả ngắn"></textarea>
+
+        <select id="prodGender">
+          <option value="">Giới tính</option>
+          <option value="Men">Nam</option>
+          <option value="Women">Nữ</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+
+        <input id="prodColor" placeholder="Màu sắc" />
+        <select id="prodSeason">
+          <option value="">Mùa</option>
+          <option value="Spring">Xuân</option>
+          <option value="Summer">Hè</option>
+          <option value="Autumn">Thu</option>
+          <option value="Winter">Đông</option>
+        </select>
+        <input id="prodYear" type="number" placeholder="Năm" />
+        <input id="prodArticleType" placeholder="Loại sản phẩm (ví dụ: Sneakers)" />
+        <input id="prodImageUrl" placeholder="URL hình ảnh" />
+        <div class="image-preview" id="imagePreview">
+          <img src="" alt="Preview ảnh sản phẩm" id="previewImg" />
+        </div>
+
+        <div style="margin-top:24px; text-align:right;">
+          <button class="icon-btn" id="cancelProductModal" style="background:#2c2c34; margin-right:10px;">Hủy</button>
+          <button class="icon-btn" id="saveProductModal" style="background:#007aff; color:#789fdb; padding:0 24px;">Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Đã nhập dữ liệu thành công!</div>
+
+    <script>
+      // === CẤU HÌNH KẾT NỐI BACKEND ===
+      const API_BASE = "http://localhost:8081/api";
+      const CHAT_URL = "http://localhost:8081/chat";
+
+      // === BIẾN TOÀN CỤC ===
+      let shops = [];                // danh sách shop từ API
+      let currentShopId = null;
+      let editingProductId = null;
+
+      // === HIỂN THỊ THÔNG BÁO ===
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.style.opacity = 1;
+        setTimeout(() => toast.style.opacity = 0, 2800);
+      }
+
+      // === API GỌI SHOP ===
+      async function fetchShops() {
+        try {
+          const res = await fetch(`${API_BASE}/shops`);
+          if (!res.ok) throw new Error("Lỗi tải shops");
+          shops = await res.json();
+          renderShops();
+          if (shops.length > 0 && !currentShopId) {
+            currentShopId = shops[0].id;
+            renderShops();
+            loadCurrentShop();
+          }
+        } catch (e) {
+          console.error(e);
+          showToast("Không thể kết nối đến máy chủ.");
+        }
+      }
+
+      function renderShops() {
+        const container = document.getElementById('shopList');
+        container.innerHTML = '';
+        shops.forEach(shop => {
+          const item = document.createElement('div');
+          item.className = `shop-item ${shop.id === currentShopId ? 'active' : ''}`;
+          item.innerHTML = `
+            <div class="shop-name">
+              <i class="fas fa-store"></i>
+              ${shop.name}
+            </div>
+            <div class="product-count">${shop.products ? shop.products.length : 0}</div>
+          `;
+          item.addEventListener('click', () => {
+            currentShopId = shop.id;
+            renderShops();
+            loadCurrentShop();
+          });
+          container.appendChild(item);
+        });
+      }
+
+      async function loadCurrentShop() {
+        if (!currentShopId) return;
+        try {
+          const res = await fetch(`${API_BASE}/shops/${currentShopId}`);
+          const shop = await res.json();
+          // Cập nhật global shops array với dữ liệu mới nhất
+          const idx = shops.findIndex(s => s.id === currentShopId);
+          if (idx !== -1) shops[idx] = shop;
+          else shops.push(shop);
+
+          document.getElementById('emptyState').style.display = 'none';
+          document.getElementById('dashboardContent').style.display = 'block';
+          document.getElementById('currentShopTitle').textContent = shop.name;
+          const total = shop.products ? shop.products.length : 0;
+          document.getElementById('totalProducts').textContent = total;
+          document.getElementById('statTotal').textContent = total;
+
+          const grid = document.getElementById('productGrid');
+          grid.innerHTML = '';
+          if (!shop.products || shop.products.length === 0) {
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:#666;">
+              <i class="fas fa-box-open" style="font-size:60px; margin-bottom:20px;"></i>
+              <p>Chưa có sản phẩm nào. Hãy thêm sản phẩm ngay!</p>
+            </div>`;
+            return;
+          }
+
+          shop.products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+              <div class="product-thumb">
+                <img src="${product.image_url || 'https://picsum.photos/id/237/300/300'}" alt="${product.name}">
+              </div>
+              <div class="product-info">
+                <div class="product-name">${product.name}</div>
+                <div class="product-desc">${product.content || 'Không có mô tả'}</div>
+                <div style="font-size:12px;color:#8e8e98;margin-top:6px;">
+                  ${product.color || ''} • ${product.season || ''} • ${product.year || ''}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="edit-btn" data-id="${product.id}">Sửa</button>
+                <button class="delete-btn" data-id="${product.id}">Xóa</button>
+              </div>
+            `;
+            card.querySelector('.edit-btn').addEventListener('click', () => editProduct(product.id));
+            card.querySelector('.delete-btn').addEventListener('click', () => deleteProduct(product.id));
+            grid.appendChild(card);
+          });
+        } catch (e) {
+          console.error(e);
+          showToast("Lỗi tải dữ liệu shop.");
+        }
+      }
+
+      async function addShop(name) {
+        try {
+          const res = await fetch(`${API_BASE}/shops`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({name})
+          });
+          if (!res.ok) throw new Error("Lỗi tạo shop");
+          const newShop = await res.json();
+          shops.push(newShop);
+          renderShops();
+          currentShopId = newShop.id;
+          loadCurrentShop();
+          showToast("Đã tạo cửa hàng mới.");
+        } catch (e) {
+          console.error(e);
+          showToast("Tạo shop thất bại.");
+        }
+      }
+
+      // === API SẢN PHẨM ===
+      async function addProduct() {
+        if (!currentShopId) return;
+        const productData = {
+          name: document.getElementById('prodName').value.trim(),
+          content: document.getElementById('prodContent').value.trim(),
+          gender: document.getElementById('prodGender').value,
+          color: document.getElementById('prodColor').value.trim(),
+          season: document.getElementById('prodSeason').value,
+          year: parseInt(document.getElementById('prodYear').value) || new Date().getFullYear(),
+          article_type: document.getElementById('prodArticleType').value.trim(),
+          image_url: document.getElementById('prodImageUrl').value.trim(),
+          price: 0
+        };
+        try {
+          const res = await fetch(`${API_BASE}/shops/${currentShopId}/products`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(productData)
+          });
+          if (!res.ok) throw new Error("Lỗi thêm sản phẩm");
+          loadCurrentShop(); // load lại để cập nhật danh sách
+          showToast('Thêm sản phẩm thành công!');
+        } catch (e) {
+          console.error(e);
+          showToast("Thêm sản phẩm thất bại.");
+        }
+      }
+
+      async function updateProduct() {
+        if (!editingProductId) return;
+        const productData = {
+          name: document.getElementById('prodName').value.trim(),
+          content: document.getElementById('prodContent').value.trim(),
+          gender: document.getElementById('prodGender').value,
+          color: document.getElementById('prodColor').value.trim(),
+          season: document.getElementById('prodSeason').value,
+          year: parseInt(document.getElementById('prodYear').value) || new Date().getFullYear(),
+          article_type: document.getElementById('prodArticleType').value.trim(),
+          image_url: document.getElementById('prodImageUrl').value.trim(),
+          price: 0
+        };
+        try {
+          const res = await fetch(`${API_BASE}/products/${editingProductId}`, {
+            method: "PUT",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(productData)
+          });
+          if (!res.ok) throw new Error("Lỗi cập nhật");
+          editingProductId = null;
+          loadCurrentShop();
+          showToast('Cập nhật sản phẩm thành công!');
+        } catch (e) {
+          console.error(e);
+          showToast("Cập nhật thất bại.");
+        }
+      }
+
+      async function deleteProduct(productId) {
+        if (!confirm('Bạn có chắc muốn xóa sản phẩm này?')) return;
+        try {
+          await fetch(`${API_BASE}/products/${productId}`, {method: "DELETE"});
+          loadCurrentShop();
+          showToast('Đã xóa sản phẩm');
+        } catch (e) {
+          console.error(e);
+          showToast("Xóa thất bại.");
+        }
+      }
+
+      // === MODAL SẢN PHẨM ===
+      function editProduct(productId) {
+        // Tìm product trong shops hiện tại (đã được cập nhật sau loadCurrentShop)
+        const shop = shops.find(s => s.id === currentShopId);
+        if (!shop) return;
+        const product = shop.products.find(p => p.id === productId);
+        if (!product) return;
+
+        editingProductId = productId;
+
+        document.getElementById('prodName').value = product.name || '';
+        document.getElementById('prodContent').value = product.content || '';
+        document.getElementById('prodGender').value = product.gender || '';
+        document.getElementById('prodColor').value = product.color || '';
+        document.getElementById('prodSeason').value = product.season || '';
+        document.getElementById('prodYear').value = product.year || '';
+        document.getElementById('prodArticleType').value = product.article_type || '';
+        document.getElementById('prodImageUrl').value = product.image_url || '';
+        
+        updateImagePreview();
+
+        document.getElementById('productModalTitle').innerHTML = '<i class="fas fa-pen"></i> Chỉnh sửa sản phẩm';
+        document.getElementById('productModal').classList.add('show');
+      }
+
+      // === PREVIEW ẢNH ===
+      function updateImagePreview() {
+        const url = document.getElementById('prodImageUrl').value.trim();
+        const previewDiv = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        if (url) {
+          previewImg.src = url;
+          previewDiv.classList.add('visible');
+          previewImg.onerror = () => previewDiv.classList.remove('visible');
+          previewImg.onload = () => previewDiv.classList.add('visible');
+        } else {
+          previewDiv.classList.remove('visible');
+          previewImg.src = '';
+        }
+      }
+
+      // === DOCX IMPORT (demo gửi API) ===
+      async function simulateDocxImport() {
+        if (!currentShopId) return;
+        const sampleProducts = [
+          {
+            name: "Palm Tree Girls Sp Jace Sko White Skirts",
+            content: "Palm Tree Girls Sp Jace Sko White Skirts. This is a White Skirts for Women, designed for Casual wear in Summer 2011.",
+            gender: "Women",
+            color: "White",
+            season: "Summer",
+            year: 2011,
+            article_type: "Skirts",
+            image_url: "http://assets.myntassets.com/v1/images/style/properties/df30bc92249a83ec84b5ba682bf5a0fa_images.jpg",
+            price: 0
+          }
+        ];
+        try {
+          for (let p of sampleProducts) {
+            await fetch(`${API_BASE}/shops/${currentShopId}/products`, {
+              method: "POST",
+              headers: {"Content-Type": "application/json"},
+              body: JSON.stringify(p)
+            });
+          }
+          loadCurrentShop();
+          showToast('Đã nhập dữ liệu từ file DOCX (Demo)');
+        } catch (e) {
+          console.error(e);
+          showToast("Import thất bại");
+        }
+      }
+
+      // === CHATBOT ===
+      async function sendChatMessage(message) {
+        try {
+          const res = await fetch(CHAT_URL, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({query: message, top_k: 5})
+          });
+          const data = await res.json();
+          return data.answer || "Xin lỗi, tôi chưa hiểu yêu cầu.";
+        } catch (e) {
+          console.error(e);
+          return "Chatbot đang bận, vui lòng thử lại.";
+        }
+      }
+
+      function initChat() {
+        const chatBody = document.getElementById('chatBody');
+        chatBody.innerHTML = `<div class="msg msg-bot">Xin chào! Tôi là trợ lý bán hàng. Bạn cần hỗ trợ gì hôm nay?</div>`;
+        const sendBtn = document.getElementById('sendChatBtn');
+        const input = document.getElementById('chatInput');
+
+        const sendMessage = async () => {
+          if (!input.value.trim()) return;
+          const userMsg = document.createElement('div');
+          userMsg.className = 'msg msg-user';
+          userMsg.textContent = input.value;
+          chatBody.appendChild(userMsg);
+          
+          const answer = await sendChatMessage(input.value);
+          const botMsg = document.createElement('div');
+          botMsg.className = 'msg msg-bot';
+          botMsg.textContent = answer;
+          chatBody.appendChild(botMsg);
+          
+          chatBody.scrollTop = chatBody.scrollHeight;
+          input.value = '';
+        };
+
+        sendBtn.addEventListener('click', sendMessage);
+        input.addEventListener('keypress', e => {
+          if (e.key === 'Enter') sendMessage();
+        });
+      }
+
+      // === SỰ KIỆN CHÍNH SAU KHI TẢI TRANG ===
+      document.addEventListener('DOMContentLoaded', () => {
+        // Khởi tạo dữ liệu từ backend
+        fetchShops();
+
+        // Preview ảnh khi nhập URL
+        document.getElementById('prodImageUrl').addEventListener('input', updateImagePreview);
+        // Thêm trong DOMContentLoaded
+        document.getElementById('importJsonlBtn').addEventListener('click', async () => {
+            if (!currentShopId) {
+                alert("Vui lòng chọn cửa hàng trước!");
+                return;
+            }
+            
+            if (!confirm('Bạn có muốn import dữ liệu từ file JSONL vào shop này?')) return;
+            
+            try {
+                showToast('Đang import dữ liệu...');
+                
+                const res = await fetch(`${API_BASE}/shops/${currentShopId}/import-jsonl`, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({
+                        file_path: "/app/data/products_data_raw.jsonl"  // đường dẫn trong Docker
+                    })
+                });
+                
+                if (!res.ok) throw new Error("Import failed");
+                
+                const result = await res.json();
+                showToast(`Đã import ${result.imported_count} sản phẩm!`);
+                
+                // Load lại shop để hiển thị sản phẩm mới
+                await loadCurrentShop();
+                await fetchShops(); // Cập nhật lại danh sách shop
+                
+            } catch (e) {
+                console.error(e);
+                showToast("Import thất bại. Kiểm tra file JSONL.");
+            }
+        });
+        // --- Shop Modal ---
+        document.getElementById('openAddShopBtn').addEventListener('click', () => {
+          document.getElementById('shopModal').classList.add('show');
+        });
+        document.getElementById('cancelShopModal').addEventListener('click', () => {
+          document.getElementById('shopModal').classList.remove('show');
+        });
+        document.getElementById('confirmShopModal').addEventListener('click', () => {
+          const name = document.getElementById('shopNameInput').value.trim();
+          if (name) {
+            addShop(name);
+            document.getElementById('shopModal').classList.remove('show');
+            document.getElementById('shopNameInput').value = '';
+          }
+        });
+
+        // --- Product Modal ---
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+          if (!currentShopId) {
+            alert("Vui lòng chọn cửa hàng trước!");
+            return;
+          }
+          editingProductId = null;
+          document.getElementById('productModalTitle').innerHTML = '<i class="fas fa-box"></i> Thêm sản phẩm mới';
+          ['prodName','prodContent','prodColor','prodYear','prodArticleType','prodImageUrl'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+          document.getElementById('prodGender').value = '';
+          document.getElementById('prodSeason').value = '';
+          document.getElementById('imagePreview').classList.remove('visible');
+          document.getElementById('productModal').classList.add('show');
+        });
+
+        document.getElementById('cancelProductModal').addEventListener('click', () => {
+          editingProductId = null;
+          document.getElementById('productModal').classList.remove('show');
+        });
+
+        document.getElementById('saveProductModal').addEventListener('click', () => {
+          if (editingProductId) {
+            updateProduct();
+          } else {
+            addProduct();
+          }
+          document.getElementById('productModal').classList.remove('show');
+        });
+
+        // --- DOCX Upload ---
+        document.getElementById('uploadLabel').addEventListener('click', () => {
+          if (!currentShopId) {
+            alert("Vui lòng chọn cửa hàng trước!");
+            return;
+          }
+          document.getElementById('docxInput').click();
+        });
+        document.getElementById('docxInput').addEventListener('change', (e) => {
+          if (e.target.files.length > 0) {
+            simulateDocxImport();
+            e.target.value = '';
+          }
+        });
+
+        // --- Toggle Chat ---
+        let chatVisible = true;
+        document.getElementById('toggleChatBtn').addEventListener('click', () => {
+          chatVisible = !chatVisible;
+          document.getElementById('chatPanel').classList.toggle('hidden', !chatVisible);
+        });
+
+        // --- Search ---
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          const term = e.target.value.toLowerCase().trim();
+          document.querySelectorAll('.product-card').forEach(card => {
+            const name = card.querySelector('.product-name').textContent.toLowerCase();
+            card.style.display = name.includes(term) ? '' : 'none';
+          });
+        });
+
+        // Khởi động chatbot
+        initChat();
+      });
+    </script>
+  </body>
+</html>
